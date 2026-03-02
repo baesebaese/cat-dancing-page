@@ -1,0 +1,127 @@
+/* ===== 고양이 스테이지 ===== */
+.cat-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 340px;
+  padding: 20px;
+}
+
+.cat-image {
+  width: 180px;
+  height: auto;
+  filter: drop-shadow(0 8px 24px rgba(0,0,0,0.4));
+  will-change: transform;
+}
+
+.cat-wrapper {
+  display: inline-block;
+  cursor: pointer;
+}
+
+/* ===== 그림자 ===== */
+.shadow {
+  width: 120px;
+  height: 20px;
+  background: radial-gradient(ellipse, rgba(0,0,0,0.5) 0%, transparent 70%);
+  border-radius: 50%;
+  margin-top: -10px;
+  transition: opacity 0.3s;
+  animation: shadow-pulse 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes shadow-pulse {
+  from { transform: scaleX(1); opacity: 0.4; }
+  to   { transform: scaleX(0.75); opacity: 0.15; }
+}
+
+/* ===== 댄스 (기본) ===== */
+.cat-dance {
+  animation: cat-dance 0.8s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+@keyframes cat-dance {
+  0%   { transform: rotate(-8deg) translateY(0px); }
+  25%  { transform: rotate(0deg)  translateY(-18px) scale(1.05); }
+  50%  { transform: rotate(8deg)  translateY(0px); }
+  75%  { transform: rotate(0deg)  translateY(-12px) scale(1.03); }
+  100% { transform: rotate(-8deg) translateY(0px); }
+}
+
+/* ===== 스핀 ===== */
+.cat-spin {
+  animation: cat-spin 0.8s linear infinite;
+  transform-origin: center center;
+}
+
+@keyframes cat-spin {
+  0%   { transform: rotate(0deg)   scale(1); }
+  25%  { transform: rotate(90deg)  scale(1.1); }
+  50%  { transform: rotate(180deg) scale(1); }
+  75%  { transform: rotate(270deg) scale(1.1); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+/* ===== 점프 ===== */
+.cat-bounce {
+  animation: cat-bounce 0.8s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite;
+  transform-origin: center bottom;
+}
+
+@keyframes cat-bounce {
+  0%   { transform: translateY(0px)   scaleY(1)    scaleX(1); }
+  10%  { transform: translateY(0px)   scaleY(0.85) scaleX(1.15); }
+  30%  { transform: translateY(-60px) scaleY(1.1)  scaleX(0.9); }
+  50%  { transform: translateY(-80px) scaleY(1)    scaleX(1); }
+  70%  { transform: translateY(-60px) scaleY(1.1)  scaleX(0.9); }
+  90%  { transform: translateY(0px)   scaleY(0.85) scaleX(1.15); }
+  100% { transform: translateY(0px)   scaleY(1)    scaleX(1); }
+}
+
+/* ===== 흔들기 ===== */
+.cat-wiggle {
+  animation: cat-wiggle 0.4s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+@keyframes cat-wiggle {
+  0%   { transform: rotate(-12deg) translateX(-4px); }
+  25%  { transform: rotate(12deg)  translateX(4px); }
+  50%  { transform: rotate(-10deg) translateX(-3px); }
+  75%  { transform: rotate(10deg)  translateX(3px); }
+  100% { transform: rotate(-12deg) translateX(-4px); }
+}
+
+/* ===== 음표 ===== */
+.music-notes {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.note {
+  position: absolute;
+  font-size: 1.6rem;
+  opacity: 0;
+  animation: note-float 2s ease-out infinite;
+  color: #FFD700;
+  text-shadow: 0 0 8px rgba(255,215,0,0.6);
+}
+
+.note-1 { left: 15%; animation-delay: 0s; }
+.note-2 { left: 75%; animation-delay: 0.5s; }
+.note-3 { left: 30%; animation-delay: 1s; }
+.note-4 { left: 60%; animation-delay: 1.5s; }
+
+@keyframes note-float {
+  0%   { opacity: 0;   transform: translateY(80px)  rotate(0deg); }
+  20%  { opacity: 1;   transform: translateY(50px)  rotate(10deg); }
+  80%  { opacity: 0.8; transform: translateY(-30px) rotate(-10deg); }
+  100% { opacity: 0;   transform: translateY(-70px) rotate(15deg); }
+}
